@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rise & Fall Mastery BotVault</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom right, #00796b, #4caf50);
+            color: white;
+            text-align: center;
+        }
+        header {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        nav {
+            margin-top: 10px;
+        }
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: rgba(0,0,0,0.3);
+            border-radius: 10px;
+        }
+        .product {
+            background-color: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        button {
+            background-color: #4caf50;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: none;
+        }
+        .hidden {
+            display: none;
+        }
+        footer {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.6);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>Rise & Fall Mastery BotVault</header>
+    <nav>
+        <a href="#" onclick="showSection('home')">Home</a>
+        <a href="#" onclick="showSection('product')">Product</a>
+        <a href="#" onclick="showSection('payment')">Payment</a>
+        <a href="#" onclick="showSection('contact')">Contact</a>
+        <a href="#" onclick="showSection('admin')">Admin</a>
+    </nav>
+    <div id="home" class="container">
+        <h1>Welcome to Rise & Fall Mastery BotVault</h1>
+        <p>Get the ultimate zero-loss trading bot now!</p>
+    </div>
+    <div id="product" class="container hidden">
+        <h2>Rise&Fall Mastery Zero Loss Bot</h2>
+        <div class="product">
+            <p><strong>Price:</strong> $350</p>
+            <p>This bot is designed for precision in Rise & Fall trades with zero-loss optimization.</p>
+            <button onclick="showSection('payment')">Buy Now</button>
+        </div>
+    </div>
+    <div id="payment" class="container hidden">
+        <h2>Payment Details</h2>
+        <p>Please send <strong>$350</strong> in USDT (TRC20) to the following address:</p>
+        <p style="background:#222;padding:10px;border-radius:5px;"><strong>TMLwYpzox8Y5Dxi5EVU29rwmro6z43JUTP</strong></p>
+        <p>After payment, contact support on <strong>WhatsApp: 447453756837</strong> with your transaction details.</p>
+    </div>
+    <div id="contact" class="container hidden">
+        <h2>Contact Us</h2>
+        <form onsubmit="alert('Message sent! We will get back to you soon.'); return false;">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+    <div id="admin" class="container hidden">
+        <h2>Admin Login</h2>
+        <input type="password" id="adminPass" placeholder="Enter Admin Password">
+        <button onclick="checkAdmin()">Login</button>
+        <div id="adminPanel" class="hidden">
+            <h3>Admin Portal</h3>
+            <p>Welcome, admin! You can manage product downloads here.</p>
+            <button onclick="alert('Download link shared!')">Send Product to Customer</button>
+        </div>
+    </div>
+    <footer>
+        &copy; 2025 Rise & Fall Mastery BotVault. All rights reserved.
+    </footer>
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function checkAdmin() {
+            const pass = document.getElementById('adminPass').value;
+            if(pass === "admin123") {
+                document.getElementById('adminPanel').classList.remove('hidden');
+            } else {
+                alert('Incorrect password');
+            }
+        }
+    </script>
+</body>
+</html>
